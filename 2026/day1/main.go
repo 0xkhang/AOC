@@ -42,6 +42,7 @@ func main() {
 	}
 
 	big_three := make([]int, 0)
+	small_three := make([]int, 0)
 
 	for range 3 {
 		max := 0
@@ -58,22 +59,26 @@ func main() {
 
 
 	for range 3 {
-		max := 0
+		small := 7
 		toDelete := 0
 		for num, count := range freq {
-			if count > max {
-				max = count
+			if count < small {
+				small = count
 				toDelete = num
 			}
 		}
-		big_three = append(big_three, toDelete)
+		small_three = append(small_three, toDelete)
 		delete(freq, toDelete)
 	}
 
-    fmt.Println(big_three)
 
     total := 1
     for _, v := range big_three {
+        total *= v
+    }
+
+    total = 1
+    for _, v := range small_three {
         total *= v
     }
 
