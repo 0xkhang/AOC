@@ -2,8 +2,8 @@ package main
 
 import (
 	"fmt"
-	// "log"
-	// "os"
+	"log"
+	"os"
     "strings"
 )
 
@@ -22,12 +22,10 @@ func main() {
 	total_distance := 0
 	pattern_len := 6
 	cur := 1
-	// data, err := os.ReadFile("./input.txt")
-	// if err != nil {
-	// 	log.Fatalf("open input: %v", err)
-	// }
-
-    data := "vrvbvg"
+	data, err := os.ReadFile("./input.txt")
+	if err != nil {
+		log.Fatalf("open input: %v", err)
+	}
 
 	input := strings.TrimSpace(string(data))
 	for _, next := range input {
